@@ -3,94 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Support · Demo workspace</title>
+<title>Маяк · Обращения</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172630;font:16px/1.45 "Segoe UI",Arial,sans-serif}
-header{background:#142b36;color:#fff;padding:20px 5%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;gap:14px;align-items:center;font-size:23px;font-weight:650;letter-spacing:-.6px}
-.mark{width:38px;height:38px;border-radius:11px;background:#39c3ab;display:grid;place-items:center;color:#142b36}
-.badge{border:1px solid #45616d;color:#bce8df;border-radius:20px;padding:6px 13px;font-size:13px}
-main{max-width:1320px;margin:auto;padding:26px 4%}
-h1{font-size:32px;letter-spacing:-1.2px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:0;letter-spacing:-.3px}
-.sub{color:#5c6d79;margin:0 0 20px}.eyebrow{color:#257b70;font-weight:700;letter-spacing:1.5px;font-size:11px;text-transform:uppercase;margin-bottom:7px}
-.steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:1px solid #cdd8dd;background:white;color:#30434d;border-radius:9px;padding:10px 15px}
-button:hover{border-color:#168b79;background:#effaf7}button.active{background:#167968;color:white;border-color:#167968}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.panel{background:white;border:1px solid #dce3e7;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #1a39400a}
-.panelhead{padding:17px 20px;border-bottom:1px solid #e1e8eb;display:flex;align-items:center;gap:12px}
-.avatar{width:38px;height:38px;border-radius:50%;background:#d9f1eb;color:#167968;display:grid;place-items:center;font-weight:700}
-.small{color:#627480;font-size:13px}.live{margin-left:auto;color:#167968;font-size:12px;font-weight:600}
-.chat{height:390px;padding:18px;background:linear-gradient(150deg,#e9f4f0,#f1f4f5);overflow:auto;display:flex;flex-direction:column;gap:12px}
-.bubble{max-width:88%;border-radius:13px 13px 13px 3px;background:#fff;padding:12px 15px;white-space:pre-wrap;box-shadow:0 1px 3px #183b4015}
-.bubble.user{align-self:flex-end;background:#c9eee2;border-radius:13px 13px 3px 13px}
-.who{font-size:11px;font-weight:700;color:#39776d;margin-bottom:4px;letter-spacing:.4px}
-.controls{padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #dce3e7}
-.side{padding:20px}.event{border-left:3px solid #35aa96;padding:10px 12px;background:#f0f7f5;border-radius:0 8px 8px 0;margin:10px 0;color:#23453d;white-space:pre-wrap;overflow-wrap:anywhere}
-.empty{color:#627480;padding:16px 0}.label{font-size:11px;font-weight:700;color:#647783;letter-spacing:1px;text-transform:uppercase}
-.flow{margin-top:18px;padding:15px 19px;display:flex;gap:12px;align-items:center;justify-content:space-between;color:#536773;font-size:14px}
-.flow b{color:#253943}.arrow{color:#2c8c7d}.foot{font-size:12px;color:#627480;margin-top:13px}
-@media(max-width:750px){.grid{grid-template-columns:1fr}.chat{height:300px}.flow{flex-wrap:wrap}}
+*{box-sizing:border-box}
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#24332f;background:#f4f3ef;--ink:#24332f;--muted:#697670;--line:#dce1d9;--green:#337660;--soft:#e5efe7;--ease:cubic-bezier(.22,.75,.25,1)}
+body{margin:0;font-size:16px;line-height:1.45}
+button,input,textarea{font:inherit}
+button{cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),transform .16s var(--ease),box-shadow .18s var(--ease)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #83b7a2;outline-offset:2px}
+header{height:68px;background:#263c34;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%}
+.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:650;letter-spacing:-.5px}
+.mark{width:35px;height:35px;display:grid;place-items:center;background:#c5dfb7;color:#263c34;border-radius:11px}
+.badge{color:#d4e5d9;font-size:13px;border:1px solid #62776b;border-radius:20px;padding:5px 12px}
+main{max-width:1320px;margin:auto;padding:26px 4.5%}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}
+h1{margin:3px 0 2px;font-size:34px;line-height:1.2;letter-spacing:-1.4px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0}
+p{margin:0}
+.sub,.muted{color:var(--muted)}
+.sub{margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #283e3209}
+.panelhead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:#dcebdc;display:grid;place-items:center;font-weight:700;color:var(--green)}
+.muted{font-size:13px}
+.status{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--green);font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;background:#539676;border-radius:50%;box-shadow:0 0 0 3px #dcecdf}
+.chat{height:345px;overflow-y:auto;scroll-behavior:smooth;padding:18px 20px;background:linear-gradient(145deg,#eef3e9,#f7f6f0);display:flex;flex-direction:column;gap:12px}
+.bubble{flex:none;max-width:86%;padding:11px 15px;border-radius:14px 14px 14px 4px;background:white;box-shadow:0 1px 3px #283e3216;white-space:pre-wrap;overflow-wrap:anywhere;animation:arrive .3s var(--ease) both}
+.bubble.user{align-self:flex-end;background:#d4e9d6;border-radius:14px 14px 4px 14px}
+.who{font-size:11px;font-weight:650;color:var(--green);margin-bottom:3px}
+.source{display:block;color:#537161;font-size:12px;margin-top:7px;border-top:1px solid #e3e9df;padding-top:5px}
+@keyframes arrive{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.compose{padding:13px 16px 15px;border-top:1px solid var(--line)}
+form{margin:0}
+.inputrow{display:flex;gap:8px}
+input,textarea{min-width:0;border:1px solid #cfd9ce;background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}
+.inputrow input{flex:1}
+.primary{border:1px solid var(--green);background:var(--green);color:white;border-radius:10px;padding:10px 15px;font-weight:600}
+.primary:hover{background:#285f4c}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.secondary{background:#fff;border:1px solid #cdd8cc;border-radius:9px;color:#345345;padding:7px 12px;font-size:14px}
+.secondary:hover{background:var(--soft);border-color:#99b59e}
+.side{padding:19px 20px}
+.section{border-top:1px solid var(--line);margin-top:15px;padding-top:14px}
+.label{font-size:11px;color:var(--muted);font-weight:650;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.value{font-weight:600}
+.pill{display:inline-block;padding:4px 10px;background:var(--soft);color:var(--green);border-radius:20px;font-size:13px;font-weight:600;transition:background .25s}
+#context{white-space:pre-wrap;font-size:14px;color:#43554b;overflow-wrap:anywhere}
+#operatorForm{display:none;animation:arrive .25s var(--ease)}
+#operatorForm textarea{width:100%;resize:vertical;min-height:64px;margin:5px 0 8px}
+dialog{border:1px solid var(--line);border-radius:17px;padding:22px;width:min(400px,90vw);color:var(--ink);box-shadow:0 18px 60px #20372a30}
+dialog[open]{animation:arrive .22s var(--ease)}
+dialog::backdrop{background:#263c3460}
+dialog label{display:block;margin:14px 0 5px;font-size:14px;color:var(--muted)}
+dialog input{width:100%}
+.foot{color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.chat{height:290px}main{padding:18px}header{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>AI Support Platform</div>
+<div class="brand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>Студия «Маяк»</div>
 <span class="badge">Локальное демо</span>
 </header>
 <main>
-<div class="eyebrow">Рабочий сценарий</div>
-<h1>Обработка входящего обращения</h1>
-<p class="sub">Учебная студия «Маяк» · База знаний, запись и передача оператору</p>
-<div class="steps">
-<button id="question" onclick="run('question','Часы работы студии','Часы работы студии')">1 · Вопрос</button>
-<button id="book" onclick="run('book','2030-06-10T12:00:00+03:00','/book · 10 июня, 12:00 МСК')">2 · Запись</button>
-<button id="handoff" onclick="run('handoff','','/operator')">3 · Оператор</button>
-<button id="reply" onclick="run('reply','Здравствуйте! Подтверждаю ваше обращение.','Ответ оператора')">4 · Ответ</button>
-</div>
+<div class="eyebrow">Рабочее место</div>
+<h1>Входящее обращение</h1>
+<p class="sub">Диалог клиента и работа оператора</p>
 <div class="grid">
 <section class="panel">
-<div class="panelhead"><div class="avatar">М</div><div><h2>Диалог клиента</h2><div class="small">Студия «Маяк»</div></div><span class="live">● Демо</span></div>
-<div class="chat" id="chat"><div class="bubble"><div class="who">АССИСТЕНТ</div>Здравствуйте! Задайте вопрос или используйте /book и /operator.</div></div>
-<div class="controls"><span class="small">Сценарий выполняется кнопками выше</span></div>
-</section>
-<section class="panel side">
-<div class="label">Журнал сценария</div><h2>Действия системы</h2>
-<p class="small">Результаты операций локального сервиса</p>
-<div id="events"><div class="empty">Ожидается первое действие.</div></div>
-</section>
+<div class="panelhead"><div class="avatar">М</div><div><h2>Диалог с клиентом</h2><div class="muted">Студия «Маяк»</div></div><div class="status"><span class="dot"></span>Активен</div></div>
+<div class="chat" id="chat" aria-live="polite"><div class="bubble"><div class="who">Ассистент</div>Здравствуйте! Чем могу помочь?</div></div>
+<div class="compose">
+<form id="questionForm" class="inputrow"><input id="question" placeholder="Сообщение клиента" autocomplete="off" aria-label="Сообщение клиента" required><button class="primary" type="submit">Отправить</button></form>
+<div class="actions"><button class="secondary" id="bookButton">Записаться</button><button class="secondary" id="handoffButton">Позвать оператора</button></div>
 </div>
-<div class="panel flow"><b>Клиент</b><span class="arrow">→</span><b>Ассистент</b><span class="arrow">→</span><b>База знаний / запись</b><span class="arrow">→</span><b>Оператор</b></div>
-<div class="foot">Демонстрационный интерфейс · данные вымышлены · без подключения к Telegram</div>
+</section>
+<aside class="panel side">
+<div class="label">Карточка обращения</div><h2>Рабочее место оператора</h2>
+<div class="section"><div class="label">Клиент</div><div class="value">Гость студии</div></div>
+<div class="section"><div class="label">Статус диалога</div><span class="pill" id="mode">Ведёт ассистент</span></div>
+<div class="section"><div class="label">Запись</div><div id="booking" class="muted">Пока не создана</div></div>
+<div class="section"><div class="label">Контекст для оператора</div><div id="context" class="muted">Появится при передаче обращения.</div></div>
+<form id="operatorForm" class="section"><label class="label" for="reply">Ответ клиенту</label><textarea id="reply" required placeholder="Введите ответ"></textarea><button class="primary" type="submit">Отправить ответ</button></form>
+</aside>
+</div>
+<p class="foot">Учебные данные · локальный интерфейс без подключения к Telegram</p>
 </main>
+<dialog id="bookingDialog">
+<form id="bookingForm">
+<h2>Запись на консультацию</h2>
+<p class="muted">Выберите дату и время по Москве.</p>
+<label for="starts">Дата и время</label><input type="datetime-local" id="starts" value="2030-06-10T12:00" required>
+<div class="actions"><button class="primary" type="submit" id="confirmBooking">Подтвердить</button><button class="secondary" type="button" id="cancelBooking">Закрыть</button></div>
+</form>
+</dialog>
 <script>
-const chat=document.getElementById('chat'), events=document.getElementById('events');
+const el=id=>document.getElementById(id);
+const chat=el('chat'), dialog=el('bookingDialog');
 function bubble(who,body,user=false){
-  const el=document.createElement('div');el.className='bubble'+(user?' user':'');
+  const box=document.createElement('div');box.className='bubble'+(user?' user':'');
   const name=document.createElement('div');name.className='who';name.textContent=who;
-  el.append(name,document.createTextNode(body));chat.append(el);chat.scrollTop=chat.scrollHeight;
+  box.append(name);
+  const parts=body.split('\n\nИсточники: ');
+  box.append(document.createTextNode(parts[0].replace(/^\[[^\]]+\]\s*/, '')));
+  if(parts[1]){
+    const source=document.createElement('span');source.className='source';
+    const titles={hours:'Часы работы студии',consultation:'Запись на консультацию',cancel:'Отмена записи',operator:'Связь с оператором'};
+    source.textContent='Источник · '+parts[1].split(', ').map(x=>titles[x]||x).join(', ');box.append(source);
+  }
+  chat.append(box);
+  requestAnimationFrame(()=>chat.scrollTo({top:chat.scrollHeight,behavior:'smooth'}));
 }
-function event(body){
-  if(events.querySelector('.empty'))events.replaceChildren();
-  const el=document.createElement('div');el.className='event';el.textContent=body;events.prepend(el);
+async function action(kind,text=''){
+  const res=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,text})});
+  if(!res.ok)throw Error('Не удалось выполнить действие. Попробуйте ещё раз.');
+  return res.json();
 }
-async function run(kind,text,label){
+function messages(data,who='Ассистент'){
+  for(const m of data.messages){
+    if(m.target==='900'){
+      const context=m.body.split('\nОтвет:')[0].replace(/^Обращение \d+\n/,'')
+        .replace(/^user: /gm,'Клиент: ').replace(/^assistant: /gm,'Ассистент: ')
+        .replace(/\[[^\]]+\]\s*/g,'').replace(/\nИсточники: [^\n]+/g,'');
+      el('context').textContent=context;
+      el('mode').textContent='У оператора';el('operatorForm').style.display='block';
+      el('handoffButton').disabled=true;
+    }else bubble(who,m.body);
+  }
+}
+function error(e){bubble('Система',e.message)}
+el('questionForm').addEventListener('submit',async e=>{
+  e.preventDefault();const input=el('question'),text=input.value.trim();if(!text)return;
+  input.value='';bubble('Клиент',text,true);
+  try{messages(await action('question',text))}catch(e){error(e)}
+});
+el('bookButton').onclick=()=>dialog.showModal();
+el('cancelBooking').onclick=()=>dialog.close();
+el('bookingForm').onsubmit=async e=>{
+  e.preventDefault();const value=el('starts').value;if(!value)return;
+  el('confirmBooking').disabled=true;
   try{
-    const res=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,text})});
-    if(!res.ok)throw Error('Операция не выполнена');
-    const data=await res.json();
-    document.getElementById(kind).classList.add('active');
-    if(kind==='question'||kind==='handoff'||kind==='book')bubble('КЛИЕНТ',label,true);
-    if(data.result){bubble('АССИСТЕНТ',data.result);event(data.result)}
-    for(const m of data.messages){
-      if(m.target==='900')event('Оператору передано обращение с контекстом.');
-      else bubble(kind==='reply'?'ОПЕРАТОР':'АССИСТЕНТ',m.body);
-    }
-    if(kind==='question')event('Поиск по базе знаний выполнен. Ответ содержит источник.');
-    if(kind==='handoff')event('Диалог переведён оператору.');
-    if(kind==='reply')event('Ответ оператора доставлен в диалог.');
-  }catch(e){event(e.message)}
-}
+    const data=await action('book',value+':00+03:00');
+    const date=new Date(value+':00+03:00');
+    const label=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(date);
+    dialog.close();bubble('Клиент','Хочу записаться на '+label+' МСК.',true);
+    bubble('Ассистент',data.result);el('booking').textContent=label+' МСК · '+data.result;
+  }catch(e){error(e)}finally{el('confirmBooking').disabled=false}
+};
+el('handoffButton').onclick=async()=>{
+  try{const data=await action('handoff');bubble('Клиент','Можно поговорить с администратором?',true);messages(data)}catch(e){error(e)}
+};
+el('operatorForm').onsubmit=async e=>{
+  e.preventDefault();const input=el('reply'),text=input.value.trim();if(!text)return;
+  try{const data=await action('reply',text);input.value='';messages(data,'Оператор')}catch(e){error(e)}
+};
 </script>
 </body>
 </html>
