@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Support · Demo workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172630;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:#142b36;color:#fff;padding:20px 5%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center;font-size:23px;font-weight:650;letter-spacing:-.6px}
+.mark{width:38px;height:38px;border-radius:11px;background:#39c3ab;display:grid;place-items:center;color:#142b36}
+.badge{border:1px solid #45616d;color:#bce8df;border-radius:20px;padding:6px 13px;font-size:13px}
+main{max-width:1320px;margin:auto;padding:26px 4%}
+h1{font-size:32px;letter-spacing:-1.2px;line-height:1.15;margin:0 0 6px}h2{font-size:19px;margin:0;letter-spacing:-.3px}
+.sub{color:#5c6d79;margin:0 0 20px}.eyebrow{color:#257b70;font-weight:700;letter-spacing:1.5px;font-size:11px;text-transform:uppercase;margin-bottom:7px}
+.steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid #cdd8dd;background:white;color:#30434d;border-radius:9px;padding:10px 15px}
+button:hover{border-color:#168b79;background:#effaf7}button.active{background:#167968;color:white;border-color:#167968}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.panel{background:white;border:1px solid #dce3e7;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #1a39400a}
+.panelhead{padding:17px 20px;border-bottom:1px solid #e1e8eb;display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#d9f1eb;color:#167968;display:grid;place-items:center;font-weight:700}
+.small{color:#627480;font-size:13px}.live{margin-left:auto;color:#167968;font-size:12px;font-weight:600}
+.chat{height:390px;padding:18px;background:linear-gradient(150deg,#e9f4f0,#f1f4f5);overflow:auto;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:88%;border-radius:13px 13px 13px 3px;background:#fff;padding:12px 15px;white-space:pre-wrap;box-shadow:0 1px 3px #183b4015}
+.bubble.user{align-self:flex-end;background:#c9eee2;border-radius:13px 13px 3px 13px}
+.who{font-size:11px;font-weight:700;color:#39776d;margin-bottom:4px;letter-spacing:.4px}
+.controls{padding:14px 18px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #dce3e7}
+.side{padding:20px}.event{border-left:3px solid #35aa96;padding:10px 12px;background:#f0f7f5;border-radius:0 8px 8px 0;margin:10px 0;color:#23453d;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:#627480;padding:16px 0}.label{font-size:11px;font-weight:700;color:#647783;letter-spacing:1px;text-transform:uppercase}
+.flow{margin-top:18px;padding:15px 19px;display:flex;gap:12px;align-items:center;justify-content:space-between;color:#536773;font-size:14px}
+.flow b{color:#253943}.arrow{color:#2c8c7d}.foot{font-size:12px;color:#627480;margin-top:13px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.chat{height:300px}.flow{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>AI Support Platform</div>
+<span class="badge">Локальное демо</span>
+</header>
+<main>
+<div class="eyebrow">Рабочий сценарий</div>
+<h1>Обработка входящего обращения</h1>
+<p class="sub">Учебная студия «Маяк» · База знаний, запись и передача оператору</p>
+<div class="steps">
+<button id="question" onclick="run('question','Часы работы студии','Часы работы студии')">1 · Вопрос</button>
+<button id="book" onclick="run('book','2030-06-10T12:00:00+03:00','/book · 10 июня, 12:00 МСК')">2 · Запись</button>
+<button id="handoff" onclick="run('handoff','','/operator')">3 · Оператор</button>
+<button id="reply" onclick="run('reply','Здравствуйте! Подтверждаю ваше обращение.','Ответ оператора')">4 · Ответ</button>
+</div>
+<div class="grid">
+<section class="panel">
+<div class="panelhead"><div class="avatar">М</div><div><h2>Диалог клиента</h2><div class="small">Студия «Маяк»</div></div><span class="live">● Демо</span></div>
+<div class="chat" id="chat"><div class="bubble"><div class="who">АССИСТЕНТ</div>Здравствуйте! Задайте вопрос или используйте /book и /operator.</div></div>
+<div class="controls"><span class="small">Сценарий выполняется кнопками выше</span></div>
+</section>
+<section class="panel side">
+<div class="label">Журнал сценария</div><h2>Действия системы</h2>
+<p class="small">Результаты операций локального сервиса</p>
+<div id="events"><div class="empty">Ожидается первое действие.</div></div>
+</section>
+</div>
+<div class="panel flow"><b>Клиент</b><span class="arrow">→</span><b>Ассистент</b><span class="arrow">→</span><b>База знаний / запись</b><span class="arrow">→</span><b>Оператор</b></div>
+<div class="foot">Демонстрационный интерфейс · данные вымышлены · без подключения к Telegram</div>
+</main>
+<script>
+const chat=document.getElementById('chat'), events=document.getElementById('events');
+function bubble(who,body,user=false){
+  const el=document.createElement('div');el.className='bubble'+(user?' user':'');
+  const name=document.createElement('div');name.className='who';name.textContent=who;
+  el.append(name,document.createTextNode(body));chat.append(el);chat.scrollTop=chat.scrollHeight;
+}
+function event(body){
+  if(events.querySelector('.empty'))events.replaceChildren();
+  const el=document.createElement('div');el.className='event';el.textContent=body;events.prepend(el);
+}
+async function run(kind,text,label){
+  try{
+    const res=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,text})});
+    if(!res.ok)throw Error('Операция не выполнена');
+    const data=await res.json();
+    document.getElementById(kind).classList.add('active');
+    if(kind==='question'||kind==='handoff'||kind==='book')bubble('КЛИЕНТ',label,true);
+    if(data.result){bubble('АССИСТЕНТ',data.result);event(data.result)}
+    for(const m of data.messages){
+      if(m.target==='900')event('Оператору передано обращение с контекстом.');
+      else bubble(kind==='reply'?'ОПЕРАТОР':'АССИСТЕНТ',m.body);
+    }
+    if(kind==='question')event('Поиск по базе знаний выполнен. Ответ содержит источник.');
+    if(kind==='handoff')event('Диалог переведён оператору.');
+    if(kind==='reply')event('Ответ оператора доставлен в диалог.');
+  }catch(e){event(e.message)}
+}
+</script>
+</body>
+</html>
