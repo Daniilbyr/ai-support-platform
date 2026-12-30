@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from unittest.mock import patch
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -9,9 +9,10 @@ from fastapi.testclient import TestClient
 from support_platform.answers import AnswerService
 from support_platform.api import create_app
 from support_platform.config import Settings
-from support_platform.db import Base, Database, Message, Outbox
+from support_platform.db import Base, Conversation, Database, Event, Message, Outbox
 from support_platform.knowledge import Article, KnowledgeBase
 from support_platform.services import SlotTaken, SupportService
+from support_platform.report import report
 
 
 class PlatformTests(unittest.TestCase):
@@ -99,6 +100,22 @@ class PlatformTests(unittest.TestCase):
         answer = AnswerService(self.service.answers.knowledge, settings).answer("часы работы")
         self.assertEqual(answer.sources, ["hours"])
         self.assertIn("Работаем по будням", answer.text)
+
+    def test_report_uses_half_open_utc_period(self):
+        with self.db.session.begin() as session:
+            session.add(Conversation(chat_id="100"))
+            session.flush()
+            session.add(Message(chat_id="100", role="user", body="Вопрос",
+                                created_at="2030-06-10T00:00:00+00:00"))
+            session.add(Event(chat_id="100", kind="booking_created",
+                              created_at="2030-06-17T00:00:00+00:00"))
+        result = report(self.db, date(2030, 6, 10), date(2030, 6, 17))
+        self.assertIn("| Входящие сообщения | 1 |", result)
+        self.assertIn("| Созданные записи | 0 |", result)
+        self.assertIn("Со слов заказчика", report(self.db, date(2030, 6, 10), date(2030, 6, 17),
+                                                 "Со слов заказчика"))
+        with self.assertRaises(ValueError):
+            report(self.db, date(2030, 6, 17), date(2030, 6, 10))
 
 
 if __name__ == "__main__":

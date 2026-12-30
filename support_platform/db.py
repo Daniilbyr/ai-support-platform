@@ -52,6 +52,14 @@ class Outbox(Base):
     created_at: Mapped[str] = mapped_column(String(40), default=utc_now)
 
 
+class Event(Base):
+    __tablename__ = "events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chat_id: Mapped[str] = mapped_column(ForeignKey("conversations.chat_id"))
+    kind: Mapped[str] = mapped_column(String(40), index=True)
+    created_at: Mapped[str] = mapped_column(String(40), default=utc_now, index=True)
+
+
 class Database:
     def __init__(self, url: str):
         options = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}

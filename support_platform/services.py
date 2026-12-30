@@ -8,7 +8,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 
 from .answers import AnswerService
-from .db import Booking, Conversation, Database, Message, Outbox, utc_now
+from .db import Booking, Conversation, Database, Event, Message, Outbox, utc_now
 
 
 class SlotTaken(Exception):
@@ -74,6 +74,7 @@ class SupportService:
                 enqueue(session, chat_id, "Обращение уже передано оператору.")
                 return True
             chat.mode = "human"
+            session.add(Event(chat_id=chat_id, kind="handoff_opened"))
             recent = list(session.scalars(select(Message).where(Message.chat_id == chat_id)
                                           .order_by(Message.id.desc()).limit(6)))
             context = "\n".join(f"{m.role}: {m.body}" for m in reversed(recent))
@@ -97,6 +98,7 @@ class SupportService:
             if chat is None or chat.mode != "human":
                 return False
             chat.mode = "bot"
+            session.add(Event(chat_id=chat_id, kind="handoff_closed"))
             enqueue(session, chat_id, "Диалог с оператором завершён. Можно задать новый вопрос.")
             return True
 
@@ -108,6 +110,7 @@ class SupportService:
                 booking = Booking(chat_id=chat_id, resource=resource, starts_at=start, active=True)
                 session.add(booking)
                 session.flush()
+                session.add(Event(chat_id=chat_id, kind="booking_created"))
                 return booking.id
         except IntegrityError as exc:
             raise SlotTaken from exc
@@ -118,6 +121,7 @@ class SupportService:
             if item is None or item.chat_id != chat_id or not item.active:
                 return False
             item.active = False
+            session.add(Event(chat_id=chat_id, kind="booking_cancelled"))
             return True
 
     def pending(self) -> list[tuple[int, str, str]]:
