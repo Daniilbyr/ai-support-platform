@@ -8,8 +8,11 @@
 python -m pip install -e .
 python -m pip install playwright imageio-ffmpeg
 python -m examples.record_demo
+python -m examples.export_demo_gif
 ```
 
 По умолчанию запись сохраняется в `docs/media/ai-support-demo.mp4`. Другой путь можно передать через `--output`.
+
+Вторая команда создаёт зацикленную GIF-версию для показа прямо в README.
 
 Скрипт запускает временный локальный сервер, открывает интерфейс в Edge и выполняет сценарий поиска, записи и передачи оператору. После записи сервер останавливается. Для Telegram-демо используйте отдельную [инструкцию](live-demo.md).
