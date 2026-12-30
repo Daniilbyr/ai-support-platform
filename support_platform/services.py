@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
@@ -44,10 +44,21 @@ class SupportService:
         self.answers = answers
         self.operator_id = operator_id
 
-    def receive(self, chat_id: str, body: str):
+    def receive(self, chat_id: str, body: str, daily_limit: int = 0):
         body = body[:3000]
         with self.db.session.begin() as session:
             chat = conversation(session, chat_id)
+            if daily_limit > 0 and chat.mode == "bot":
+                day_start = datetime.now(timezone.utc).replace(
+                    hour=0, minute=0, second=0, microsecond=0
+                ).isoformat()
+                count = session.scalar(select(func.count()).select_from(Message).where(
+                    Message.chat_id == chat_id, Message.role == "user",
+                    Message.created_at >= day_start
+                ))
+                if count >= daily_limit:
+                    enqueue(session, chat_id, "Дневной лимит вопросов демо исчерпан. Попробуйте завтра.")
+                    return
             chat.updated_at = utc_now()
             session.add(Message(chat_id=chat_id, role="user", body=body))
             if chat.mode == "human":

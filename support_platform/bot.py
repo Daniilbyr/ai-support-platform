@@ -19,7 +19,7 @@ class BookingFlow(StatesGroup):
     waiting_for_time = State()
 
 
-def dispatcher(service: SupportService, operator_id: str) -> Dispatcher:
+def dispatcher(service: SupportService, operator_id: str, daily_limit: int = 0) -> Dispatcher:
     dp = Dispatcher()
 
     @dp.message(CommandStart())
@@ -80,7 +80,7 @@ def dispatcher(service: SupportService, operator_id: str) -> Dispatcher:
     @dp.message(F.text)
     async def text_message(message: Message):
         if str(message.chat.id) != operator_id:
-            await asyncio.to_thread(service.receive, str(message.chat.id), message.text or "")
+            await asyncio.to_thread(service.receive, str(message.chat.id), message.text or "", daily_limit)
 
     return dp
 
@@ -110,7 +110,7 @@ async def main():
     bot = Bot(settings.bot_token)
     worker = asyncio.create_task(deliver(bot, service))
     try:
-        await dispatcher(service, settings.operator_chat_id).start_polling(bot)
+        await dispatcher(service, settings.operator_chat_id, settings.demo_daily_message_limit).start_polling(bot)
     finally:
         worker.cancel()
         await asyncio.gather(worker, return_exceptions=True)

@@ -1,0 +1,15 @@
+services:
+  api:
+    environment:
+      KNOWLEDGE_PATH: data/demo_knowledge.json
+      DEMO_DAILY_MESSAGE_LIMIT: "10"
+      LLM_CHAT_URL: ""
+      LLM_MODEL: ""
+      LLM_API_KEY: ""
+  bot:
+    environment:
+      KNOWLEDGE_PATH: data/demo_knowledge.json
+      DEMO_DAILY_MESSAGE_LIMIT: "10"
+      LLM_CHAT_URL: ""
+      LLM_MODEL: ""
+      LLM_API_KEY: ""

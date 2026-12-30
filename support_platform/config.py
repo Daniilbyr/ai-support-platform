@@ -13,6 +13,7 @@ class Settings:
     llm_url: str
     llm_model: str
     llm_key: str
+    demo_daily_message_limit: int = 0
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -25,4 +26,5 @@ class Settings:
             os.getenv("LLM_CHAT_URL", ""),
             os.getenv("LLM_MODEL", ""),
             os.getenv("LLM_API_KEY", ""),
+            max(0, int(os.getenv("DEMO_DAILY_MESSAGE_LIMIT", "0"))),
         )

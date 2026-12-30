@@ -37,6 +37,15 @@ class PlatformTests(unittest.TestCase):
     def test_no_match(self):
         self.assertIsNone(self.service.answers.answer("xyz"))
 
+    def test_demo_daily_question_limit(self):
+        self.service.receive("100", "часы работы", daily_limit=1)
+        self.service.receive("100", "запись", daily_limit=1)
+        self.service.receive("200", "запись", daily_limit=1)
+        with self.db.session() as session:
+            self.assertEqual(session.query(Message).filter_by(chat_id="100", role="user").count(), 1)
+            self.assertEqual(session.query(Message).filter_by(chat_id="200", role="user").count(), 1)
+            self.assertTrue(any("лимит" in item.body for item in session.query(Outbox)))
+
     def test_answer_has_sources(self):
         answer = self.service.answers.answer("часы работы")
         self.assertEqual(answer.sources, ["hours"])
