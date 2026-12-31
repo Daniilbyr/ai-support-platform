@@ -22,6 +22,9 @@ services:
       LLM_CHAT_URL: ${LLM_CHAT_URL:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
+      YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID:-}
+      YANDEX_API_KEY: ${YANDEX_API_KEY:-}
+      YANDEX_MODEL: ${YANDEX_MODEL:-yandexgpt/latest}
     ports:
       - "8000:8000"
     depends_on:

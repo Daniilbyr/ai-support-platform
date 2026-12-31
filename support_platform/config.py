@@ -14,6 +14,9 @@ class Settings:
     llm_model: str
     llm_key: str
     demo_daily_message_limit: int = 0
+    yandex_folder_id: str = ""
+    yandex_api_key: str = ""
+    yandex_model: str = "yandexgpt/latest"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -27,4 +30,7 @@ class Settings:
             os.getenv("LLM_MODEL", ""),
             os.getenv("LLM_API_KEY", ""),
             max(0, int(os.getenv("DEMO_DAILY_MESSAGE_LIMIT", "0"))),
+            os.getenv("YANDEX_FOLDER_ID", ""),
+            os.getenv("YANDEX_API_KEY", ""),
+            os.getenv("YANDEX_MODEL", "yandexgpt/latest"),
         )

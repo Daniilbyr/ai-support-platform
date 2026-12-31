@@ -135,6 +135,13 @@ class SupportService:
             session.add(Event(chat_id=chat_id, kind="booking_cancelled"))
             return True
 
+    def active_bookings(self, chat_id: str) -> list[tuple[int, str]]:
+        with self.db.session() as session:
+            rows = session.scalars(select(Booking).where(
+                Booking.chat_id == chat_id, Booking.active == True
+            ).order_by(Booking.starts_at))
+            return [(row.id, row.starts_at) for row in rows]
+
     def pending(self) -> list[tuple[int, str, str]]:
         with self.db.session() as session:
             return [(m.id, m.target, m.body) for m in session.scalars(

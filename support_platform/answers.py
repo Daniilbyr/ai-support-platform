@@ -26,17 +26,26 @@ class AnswerService:
             return None
         sources = [h.article.id for h in hits]
         context = "\n\n".join(f"[{h.article.id}] {h.article.title}\n{h.article.text}" for h in hits)
-        if not self.settings.llm_url:
+        yandex = bool(self.settings.yandex_folder_id and self.settings.yandex_api_key)
+        if not self.settings.llm_url and not yandex:
             return Answer(context, sources)
         headers = {}
-        if self.settings.llm_key:
+        url = self.settings.llm_url
+        model = self.settings.llm_model
+        if yandex:
+            url = "https://ai.api.cloud.yandex.net/v1/chat/completions"
+            model = f"gpt://{self.settings.yandex_folder_id}/{self.settings.yandex_model}"
+            headers["Authorization"] = f"Api-Key {self.settings.yandex_api_key}"
+            headers["OpenAI-Project"] = self.settings.yandex_folder_id
+        elif self.settings.llm_key:
             headers["Authorization"] = f"Bearer {self.settings.llm_key}"
         try:
             response = httpx.post(
-                self.settings.llm_url,
+                url,
                 headers=headers,
                 json={
-                    "model": self.settings.llm_model,
+                    "model": model,
+                    "max_tokens": 500,
                     "messages": [
                         {"role": "system", "content": "Отвечай по предоставленным материалам. "
                          "Указывай идентификаторы источников в квадратных скобках. "
